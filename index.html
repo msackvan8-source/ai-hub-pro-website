@@ -1,76 +1,96 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Hub Pro</title>
-<style>
-*{box-sizing:border-box}
-body{
-margin:0;
-background:#0b1020;
-color:white;
-font-family:Arial,sans-serif;
-padding:25px;
-}
-header{
-font-size:28px;
-font-weight:bold;
-color:#8b9cff;
-}
-h1{font-size:38px;margin-top:65px}
-p{color:#aab3cc;line-height:1.6}
-.cards{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:18px;
-margin-top:35px;
-}
-.card{
-background:#171f35;
-border:1px solid #303b58;
-border-radius:16px;
-padding:25px;
-}
-.card h2{color:#a6b5ff}
-button{
-background:#6677ff;
-color:white;
-border:0;
-padding:12px 20px;
-border-radius:9px;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d1c">
+  <title>AI HUB PRO — Explore the power of AI</title>
+  <meta name="description" content="Discover free AI chat, image creation and useful AI tools in one place.">
+  <style>
+    :root{--bg:#090d1c;--panel:#11182b;--panel2:#151f36;--text:#f4f7ff;--muted:#aab5ce;--line:#26324d;--a:#7c8cff;--b:#43d9c5;--pink:#db8bff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b2450 0,transparent 38%),radial-gradient(ellipse at 90% 15%,#1c3b4b 0,transparent 28%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:#090d1cdd;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:1.15rem;font-weight:900;letter-spacing:.04em}.brand span{color:var(--b)}
+    nav{display:flex;gap:22px;align-items:center}nav a{color:var(--muted);font-size:.94rem}nav a:hover{color:white}.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 12px}
+    .hero{padding:88px 0 70px;text-align:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #6e82ff55;background:#7c8cff18;color:#cbd2ff;padding:7px 13px;border-radius:99px;font-size:.82rem}
+    h1{font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.04;letter-spacing:-.055em;margin:22px auto 18px;max-width:850px}.gradient{background:linear-gradient(90deg,#9ca8ff,#54e5d1,#e2a4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{max-width:650px;margin:0 auto;color:var(--muted);font-size:1.08rem}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:12px 19px;border-radius:12px;font-weight:750;border:1px solid transparent;cursor:pointer;transition:.2s}.primary{background:linear-gradient(100deg,#788aff,#5cdbd0);color:#08101e}.secondary{border-color:var(--line);background:#ffffff08;color:white}.btn:hover,.card:hover{transform:translateY(-3px)}
+    section{padding:62px 0;scroll-margin-top:80px}.section-head{text-align:center;margin-bottom:30px}.section-head h2{font-size:clamp(1.8rem,4vw,2.7rem);margin:0 0 8px;letter-spacing:-.03em}.section-head p{color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(145deg,#151f36,#101729);border:1px solid var(--line);border-radius:18px;padding:22px;transition:.2s;min-width:0}.icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#7c8cff20;font-size:1.55rem;margin-bottom:15px}.card h3{margin:0 0 7px;font-size:1.13rem}.card p{color:var(--muted);font-size:.94rem;margin:0 0 16px}.card .btn{width:100%;font-size:.9rem;padding:10px}
+    .note{border:1px solid #43d9c555;background:#43d9c50d;color:#c9fff7;padding:13px 16px;border-radius:13px;margin:20px 0 0;font-size:.9rem}
+    .searchbar{display:flex;gap:10px;max-width:560px;margin:0 auto 22px}.searchbar input{width:100%;padding:13px 15px;background:#0d1426;border:1px solid var(--line);border-radius:12px;color:white;font:inherit;outline:none}.searchbar input:focus{border-color:var(--a)}
+    .tag{display:inline-block;color:#c6d0ff;background:#788aff20;border:1px solid #788aff40;border-radius:99px;padding:3px 9px;font-size:.75rem;margin-bottom:10px}.empty{text-align:center;color:var(--muted);padding:24px;display:none}
+    footer{border-top:1px solid #ffffff15;padding:28px 0;color:var(--muted);font-size:.88rem;text-align:center}footer strong{color:white}
+    @media(max-width:760px){nav{display:none;position:absolute;top:72px;left:0;right:0;background:#0b1020;padding:18px 4%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.menu{display:block}.grid{grid-template-columns:1fr}.hero{padding:65px 0 45px}section{padding:48px 0}}
+  </style>
 </head>
 <body>
-<header>⚡ AI HUB PRO</header>
+<header><div class="wrap nav">
+  <a class="brand" href="#home">AI HUB <span>PRO</span></a>
+  <button class="menu" id="menuBtn" aria-label="Toggle menu">☰ Menu</button>
+  <nav id="navLinks"><a href="#home">Home</a><a href="#chat">AI Chat</a><a href="#images">AI Images</a><a href="#tools">AI Tools</a></nav>
+</div></header>
+<main>
+  <section class="hero wrap" id="home">
+    <span class="eyebrow">✦ Your simple AI launchpad</span>
+    <h1>One hub. Endless <span class="gradient">AI possibilities.</span></h1>
+    <p>Explore AI chat assistants, create images with free-to-start services, and discover useful tools — all from one clean dashboard.</p>
+    <div class="actions"><a class="btn primary" href="#chat">🤖 Explore AI Chat</a><a class="btn secondary" href="#tools">✨ Browse AI Tools</a></div>
+  </section>
 
-<h1>All Your AI Tools in One Place</h1>
+  <section id="chat"><div class="wrap">
+    <div class="section-head"><h2>🤖 AI Chat Assistants</h2><p>Choose a service and open its chat. Free plans may have usage limits.</p></div>
+    <div class="grid">
+      <article class="card"><div class="icon">💬</div><h3>ChatGPT</h3><p>Ask questions, brainstorm ideas, write and learn with ChatGPT.</p><a class="btn primary" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT ↗</a></article>
+      <article class="card"><div class="icon">🌟</div><h3>Google Gemini</h3><p>Chat with Google's AI assistant and explore its available features.</p><a class="btn primary" href="https://gemini.google.com/" target="_blank" rel="noopener">Open Gemini ↗</a></article>
+      <article class="card"><div class="icon">🧠</div><h3>Microsoft Copilot</h3><p>Get help with questions, ideas, summaries and everyday tasks.</p><a class="btn primary" href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Open Copilot ↗</a></article>
+    </div>
+    <div class="note">ℹ️ These buttons open the providers' official websites in a new tab. This avoids paid API integration and keeps your API keys private.</div>
+  </div></section>
 
-<p>Discover powerful AI tools, chat with AI and create amazing images.</p>
+  <section id="images"><div class="wrap">
+    <div class="section-head"><h2>🎨 AI Image Creation</h2><p>Open an image tool and turn your prompts into artwork.</p></div>
+    <div class="grid">
+      <article class="card"><div class="icon">🪄</div><h3>Microsoft Designer</h3><p>Explore AI-powered image and design creation. Availability and limits may vary.</p><a class="btn primary" href="https://designer.microsoft.com/" target="_blank" rel="noopener">Try Designer ↗</a></article>
+      <article class="card"><div class="icon">🎭</div><h3>Canva AI</h3><p>Create designs and explore Canva's AI image features.</p><a class="btn primary" href="https://www.canva.com/ai-image-generator/" target="_blank" rel="noopener">Try Canva AI ↗</a></article>
+      <article class="card"><div class="icon">🖼️</div><h3>Adobe Firefly</h3><p>Explore text-to-image and creative AI tools from Adobe.</p><a class="btn primary" href="https://firefly.adobe.com/" target="_blank" rel="noopener">Try Firefly ↗</a></article>
+    </div>
+    <div class="note">ℹ️ Third-party services may require sign-in and may offer limited free credits or paid plans. Check each provider's current terms.</div>
+  </div></section>
 
-<div class="cards">
-
-<div class="card">
-<h2>🤖 AI Chat</h2>
-<p>Chat with Artificial Intelligence.</p>
-<button>Open AI Chat</button>
-</div>
-
-<div class="card">
-<h2>🎨 AI Image Generator</h2>
-<p>Turn your ideas into images.</p>
-<button>Create Images</button>
-</div>
-
-<div class="card">
-<h2>🚀 AI Tools Directory</h2>
-<p>Discover the best AI tools.</p>
-<button>Explore Tools</button>
-</div>
-
-</div>
+  <section id="tools"><div class="wrap">
+    <div class="section-head"><h2>🚀 AI Tools Directory</h2><p>Search the directory and open the tool you need.</p></div>
+    <div class="searchbar"><input id="toolSearch" type="search" placeholder="Search tools (e.g. writing, design, coding)..." aria-label="Search AI tools"></div>
+    <div class="grid" id="toolGrid">
+      <article class="card tool" data-search="chat writing assistant"><span class="tag">Chat & writing</span><h3>ChatGPT</h3><p>Writing, brainstorming, explanations and general assistance.</p><a class="btn secondary" href="https://chatgpt.com/" target="_blank" rel="noopener">Visit tool ↗</a></article>
+      <article class="card tool" data-search="chat google assistant research"><span class="tag">Chat & research</span><h3>Gemini</h3><p>Google's AI assistant for questions and creative tasks.</p><a class="btn secondary" href="https://gemini.google.com/" target="_blank" rel="noopener">Visit tool ↗</a></article>
+      <article class="card tool" data-search="design image graphics"><span class="tag">Design</span><h3>Canva</h3><p>Design graphics, presentations and social media content.</p><a class="btn secondary" href="https://www.canva.com/" target="_blank" rel="noopener">Visit tool ↗</a></article>
+      <article class="card tool" data-search="image art generator design"><span class="tag">Image creation</span><h3>Adobe Firefly</h3><p>Explore generative image and design features.</p><a class="btn secondary" href="https://firefly.adobe.com/" target="_blank" rel="noopener">Visit tool ↗</a></article>
+      <article class="card tool" data-search="coding programming developer"><span class="tag">Coding</span><h3>Replit</h3><p>Build, run and experiment with software projects online.</p><a class="btn secondary" href="https://replit.com/" target="_blank" rel="noopener">Visit tool ↗</a></article>
+      <article class="card tool" data-search="writing grammar spelling"><span class="tag">Writing</span><h3>Grammarly</h3><p>Writing suggestions for clarity, tone and correctness.</p><a class="btn secondary" href="https://www.grammarly.com/" target="_blank" rel="noopener">Visit tool ↗</a></article>
+      <article class="card tool" data-search="translation languages"><span class="tag">Translation</span><h3>Google Translate</h3><p>Translate text between supported languages.</p><a class="btn secondary" href="https://translate.google.com/" target="_blank" rel="noopener">Visit tool ↗</a></article>
+      <article class="card tool" data-search="video editing captions"><span class="tag">Video</span><h3>CapCut</h3><p>Video editing with creative tools and effects.</p><a class="btn secondary" href="https://www.capcut.com/" target="_blank" rel="noopener">Visit tool ↗</a></article>
+      <article class="card tool" data-search="search research answer"><span class="tag">Research</span><h3>Perplexity</h3><p>Explore web research and answer discovery.</p><a class="btn secondary" href="https://www.perplexity.ai/" target="_blank" rel="noopener">Visit tool ↗</a></article>
+    </div>
+    <p class="empty" id="emptyState">No tools found. Try another search.</p>
+  </div></section>
+</main>
+<footer><div class="wrap">Made for curious minds · <strong>AI HUB PRO</strong><br>External tools are owned by their respective providers. Free access and features can change.</div></footer>
+<script>
+  const menuBtn=document.getElementById('menuBtn');
+  const navLinks=document.getElementById('navLinks');
+  menuBtn.addEventListener('click',()=>{navLinks.style.display=navLinks.style.display==='flex'?'none':'flex'});
+  navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{if(window.innerWidth<=760)navLinks.style.display='none'}));
+  const search=document.getElementById('toolSearch');
+  const cards=[...document.querySelectorAll('.tool')];
+  const empty=document.getElementById('emptyState');
+  search.addEventListener('input',()=>{
+    const q=search.value.trim().toLowerCase();let shown=0;
+    cards.forEach(card=>{const match=(card.innerText+' '+card.dataset.search).toLowerCase().includes(q);card.style.display=match?'block':'none';if(match)shown++});
+    empty.style.display=shown?'none':'block';
+  });
+</script>
 </body>
-</html>
-
+                                                                        </html>
